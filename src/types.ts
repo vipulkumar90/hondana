@@ -12,7 +12,7 @@ export interface Word {
 }
 /** Plain strings are spaces and punctuation. */
 export type Token = string | Word;
-export type Block = { hr: true } | { t: Token[] };
+export type Block = { hr: true } | { t: Token[]; /** A quoted letter. */ q?: true };
 export interface Chapter {
   title: string;
   blocks: Block[];

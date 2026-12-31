@@ -227,7 +227,7 @@ const Article = memo(function Article({
         if ('hr' in block) return <hr key={i} />;
         const scene = blocks.slice(0, i).filter((b) => 'hr' in b).length;
         return (
-          <p key={i} data-s={scene}>
+          <p key={i} data-s={scene} className={block.q && 'letter'}>
             {block.t.map((token, j) => {
               if (typeof token === 'string') return token;
               return (

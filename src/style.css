@@ -385,6 +385,13 @@ article {
   line-height: 1.75;
   overflow-wrap: break-word;
 }
+article p {
+  white-space: pre-line;
+}
+article .letter {
+  padding-left: 1.25em;
+  border-left: 2px solid var(--accent);
+}
 article p + p {
   margin-top: 1.1em;
 }

@@ -1,5 +1,6 @@
 // Turns a chapter's Markdown into blocks of tappable words.
-// Supported: "# Title", "---" scene breaks, *italics*, and furigana as 漢字《かんじ》 or ｜漢字《かんじ》.
+// Supported: "# Title", "---" scene breaks, *italics*, "> " for letters, two spaces at a line end to keep the break,
+// and furigana as 漢字《かんじ》 or ｜漢字《かんじ》.
 import { fileURLToPath } from 'node:url';
 import kuromoji, { type Morpheme, type Tokenizer } from 'kuromoji';
 import type { Block, Chapter, Lang, Token, Word } from '../src/types.ts';
@@ -113,8 +114,12 @@ export function parseChapter(markdown: string, lang: Lang, tokenizer: Tokenizer)
   if (!first.startsWith('# ')) throw new Error('A chapter must start with "# Title".');
   const blocks = rest.map((p): Block => {
     if (p.trim() === '---') return { hr: true };
-    const line = p.replace(/\n/g, lang === 'en' ? ' ' : '').trim();
-    return { t: lang === 'en' ? english(line) : japanese(line, tokenizer) };
+    const quote = p.startsWith('> ');
+    const line = (quote ? p.replace(/^> ?/gm, '') : p)
+      .replace(/( {2,})?\n/g, (_, kept) => (kept ? '\n' : lang === 'en' ? ' ' : ''))
+      .trim();
+    const t = lang === 'en' ? english(line) : japanese(line, tokenizer);
+    return quote ? { t, q: true } : { t };
   });
   return { title: lang === 'en' ? curly(first.slice(2)) : first.slice(2), blocks };
 }

@@ -43,6 +43,13 @@ test('Japanese: bent words point to their dictionary form', () => {
   expect(find(c, '会議室')).toBeTruthy();
 });
 
+test('letters and kept line breaks', () => {
+  const c = parse('> Is it\n> urgent?\n\nLog  \nNew    Other', 'en');
+  expect(c.blocks.map((b) => 'q' in b)).toEqual([true, false]);
+  expect(text(c)).toBe('Is it urgent?Log\nNew    Other');
+  expect(text(parse('記録  \n区分　解決', 'ja'))).toBe('記録\n区分　解決');
+});
+
 test('a chapter without a title is refused', () => {
   expect(() => parseChapter('No title', 'en', tokenizer)).toThrow();
 });
