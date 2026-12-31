@@ -1,0 +1,534 @@
+/* Mood: the one lit window on a quiet night. Colours are taken from the first book's cover. */
+:root {
+  --bg: #0c2036;
+  --surface: #143049;
+  --text: #ebe8de;
+  --muted: #a3b5c6;
+  --accent: #f5b84a;
+  --on-accent: #1a1204;
+  --rule: color-mix(in srgb, var(--text) 16%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 28%, transparent);
+  --display: 'Kaisei Decol', 'Shippori Mincho', serif;
+  --body: 'Literata', 'Shippori Mincho', Georgia, serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #e6ecf1;
+  --surface: #f7f9fb;
+  --text: #14253a;
+  --muted: #4d6074;
+  --accent: #ad2323;
+  --on-accent: #ffffff;
+  --glow: color-mix(in srgb, var(--accent) 16%, transparent);
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  transition: background-color 0.4s var(--ease);
+}
+:lang(ja) {
+  line-break: strict;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.quiet {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-feature-settings: 'palt';
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Top bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 8px max(1.25rem, env(safe-area-inset-right)) 8px max(1.25rem, env(safe-area-inset-left));
+  background: var(--bg);
+  transition: background-color 0.4s var(--ease);
+}
+.bar a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.home {
+  flex: none;
+  font-family: var(--display);
+  font-weight: 700;
+}
+.crumb {
+  min-width: 0;
+  color: var(--muted);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.langs {
+  display: flex;
+  flex: none;
+  padding: 0;
+  border: 0;
+}
+.langs label {
+  position: relative;
+  cursor: pointer;
+}
+.langs input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.langs span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.langs span::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.7rem 8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.15s var(--ease);
+}
+.langs input:checked + span {
+  color: var(--text);
+}
+.langs input:checked + span::after {
+  transform: none;
+}
+.langs input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  border-radius: 2px;
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.primary {
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Lock and messages */
+.lock,
+.message {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  width: min(100% - 2.5rem, 30rem);
+  min-height: calc(100dvh - 160px);
+  margin: 0 auto;
+}
+.lock h1 {
+  font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.8rem);
+}
+.lock form {
+  width: 100%;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+.row input {
+  flex: 1 1 15rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.row input::placeholder {
+  color: var(--muted);
+}
+.error {
+  min-height: 3.2em;
+}
+
+/* Cover: the art has an empty night sky on top, and the titles sit in it. */
+.cover {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0b2c4a;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.titles {
+  position: absolute;
+  inset: 5.5cqw 7cqw auto;
+  display: grid;
+  gap: 1.5cqw;
+  color: #fdf3da;
+  font-family: var(--display);
+  line-height: 1.05;
+}
+.titles .big {
+  font-weight: 700;
+}
+.big.en {
+  font-size: 10.4cqw;
+  letter-spacing: -0.02em;
+}
+.big.ja {
+  font-size: 15.5cqw;
+  font-feature-settings: 'palt';
+}
+.small.en {
+  font-size: 5.6cqw;
+}
+.small.ja {
+  font-size: 5.6cqw;
+}
+
+/* Shelf */
+.shelf {
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 6vw, 6rem) 5rem;
+}
+.shelf ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 4rem clamp(2rem, 5vw, 5rem);
+  padding: 0;
+  list-style: none;
+}
+.about {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.blurb {
+  text-wrap: pretty;
+}
+.lift {
+  display: block;
+  border-radius: 4px;
+  transition: transform 0.4s var(--ease);
+}
+.lift .cover {
+  box-shadow: 0 0 0 1px var(--rule);
+  transition: box-shadow 0.4s var(--ease);
+}
+.lift:hover {
+  transform: translateY(-6px);
+}
+.lift:hover .cover {
+  box-shadow: 0 0 60px var(--glow);
+}
+/* One book on the shelf gets the whole shelf. */
+.shelf li:only-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 720px) {
+  .shelf li:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 24rem);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+  .shelf li:only-child .blurb {
+    font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem);
+    line-height: 1.5;
+  }
+}
+
+/* Book page */
+.book {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 6vw, 6rem) 5rem;
+}
+.book > .cover {
+  width: min(100%, 15rem);
+}
+.book h1 {
+  font-size: clamp(2.2rem, 1.5rem + 3.4vw, 4rem);
+}
+.book .blurb {
+  max-width: 34rem;
+  margin: 1rem 0 1.75rem;
+}
+.book h2 {
+  margin: 3rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+.toc {
+  max-width: 34rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.toc a:hover {
+  border-color: var(--accent);
+}
+@media (min-width: 860px) {
+  .book {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .book > .cover {
+    position: sticky;
+    top: 88px;
+    width: 100%;
+  }
+}
+
+/* Reader */
+.column {
+  position: relative;
+  width: min(100% - 2.5rem, 36rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vw, 4rem) 0 6rem;
+}
+.reader h1 {
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.2rem);
+}
+.hint {
+  margin: 0.75rem 0 2.5rem;
+}
+article {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+article p + p {
+  margin-top: 1.1em;
+}
+article:lang(ja) {
+  line-height: 2.1;
+}
+article:lang(ja) p + p {
+  margin-top: 0.7em;
+}
+article hr {
+  width: 3rem;
+  margin: 3rem 0;
+  border: 0;
+  border-top: 2px solid var(--accent);
+}
+.w {
+  border-radius: 2px;
+  cursor: pointer;
+}
+.w.it {
+  font-style: italic;
+}
+@media (hover: hover) {
+  .w:hover {
+    background: var(--glow);
+  }
+}
+.w.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Furigana sits outside the highlight, on the page colour. */
+.w.on rt {
+  color: var(--accent);
+}
+rt {
+  font-size: 0.55em;
+  user-select: none;
+}
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 4rem;
+}
+
+/* Dictionary note: a sheet on phones, a margin note beside the word on wide screens. */
+.note {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+  max-height: 46dvh;
+  padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 2px solid var(--accent);
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.5;
+  animation: rise 0.4s var(--ease);
+}
+.note form {
+  position: sticky;
+  top: -0.5rem;
+  display: flex;
+  background: var(--surface);
+}
+.note input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  appearance: none;
+}
+.note [aria-live] {
+  margin-top: 0.9rem;
+}
+.head strong {
+  font: 700 1.5rem/1.3 var(--display);
+}
+.head span {
+  margin-left: 0.4rem;
+  color: var(--muted);
+}
+.note ol {
+  margin: 0.6rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+.note li + li {
+  margin-top: 0.7rem;
+}
+.note li p + p {
+  margin-top: 0.4rem;
+}
+.note em {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+@media (min-width: 1100px) {
+  .note {
+    position: absolute;
+    inset: auto auto auto calc(100% + 3rem);
+    top: calc(var(--top) - 0.75rem);
+    width: min(20rem, (100vw - 36rem) / 2 - 4.5rem);
+    max-height: none;
+    padding: 0 0 2rem 1.25rem;
+    overflow: visible;
+    border: 0;
+    border-left: 2px solid var(--accent);
+    background: none;
+    animation-name: appear;
+  }
+  .note form {
+    position: static;
+    background: none;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 480px) {
+  .bar {
+    gap: 0.5rem;
+  }
+  .crumb {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

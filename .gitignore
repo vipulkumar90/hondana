@@ -1,0 +1,10 @@
+node_modules/
+dist/
+plan.md
+changes.md
+test-report.md
+.env*
+*.log
+# Private: invite codes, the library key and the paths to the books
+.secrets.json
+library.local.json
