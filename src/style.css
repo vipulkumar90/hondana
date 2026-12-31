@@ -413,12 +413,9 @@ article hr {
   }
 }
 .w.on {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-/* Furigana sits outside the highlight, on the page colour. */
-.w.on rt {
   color: var(--accent);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
 }
 rt {
   font-size: 0.55em;
